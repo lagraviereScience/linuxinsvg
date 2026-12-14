@@ -3,6 +3,11 @@
 // the browser tests exercise the real SVG.
 //
 // Usage: node tests/boot/node-boot.mjs [command ...]
+//
+// Networking: set RELAY=wisp://127.0.0.1:8080/wisp/ to attach a virtio NIC
+// to a local relay (relay/src/server.js). v86 always sends DNS-over-HTTPS
+// queries to https://<doh_server>/dns-query, so DOH_HTTP=http://127.0.0.1:8080
+// redirects them to the local relay's plain-HTTP endpoint.
 import { readFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import { V86 } from "v86";
@@ -21,7 +26,16 @@ const plain = s => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "");
 const t0 = performance.now();
 const elapsed = () => ((performance.now() - t0) / 1000).toFixed(1) + "s";
 
+if (process.env.DOH_HTTP) {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (url, opts) => realFetch(String(url).replace("https://relay.local", process.env.DOH_HTTP), opts);
+}
+const network = process.env.RELAY
+  ? { net_device: { type: "virtio", relay_url: process.env.RELAY, dns_method: "doh", doh_server: "relay.local" } }
+  : {};
+
 const emulator = new V86({
+  ...network,
   wasm_path: root + "node_modules/v86/build/v86.wasm",
   bios: { buffer: buf(file("build/bios/seabios.bin")) },
   vga_bios: { buffer: buf(file("build/bios/vgabios.bin")) },
@@ -59,7 +73,7 @@ emulator.add_listener("emulator-ready", () => {
     for (const cmd of commands) {
       out = "";
       emulator.serial0_send(cmd + "\n");
-      await wait(prompt, 600000);
+      await wait(prompt, Number(process.env.COMMAND_TIMEOUT_MS) || 600000);
     }
     console.error(`\n[harness ${elapsed()}] done; chunk loads ${storage.stats.chunkLoads}, ` +
       `decoded ${(storage.stats.bytesDecoded / 1048576).toFixed(1)} MiB`);

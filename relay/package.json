@@ -1,0 +1,19 @@
+{
+  "name": "linuxinsvg-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Restricted WISP v1 relay and DNS-over-HTTPS endpoint for the Linux in SVG virtual machine.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ws": "8.23.2"
+  }
+}
