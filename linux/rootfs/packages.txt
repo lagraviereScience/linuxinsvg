@@ -1,0 +1,13 @@
+# Packages added on top of the Debian "minbase" variant (Essential + apt).
+# One per line; comments allowed.
+tini
+iproute2
+iputils-ping
+procps
+psmisc
+ca-certificates
+curl
+wget
+netcat-openbsd
+less
+nano

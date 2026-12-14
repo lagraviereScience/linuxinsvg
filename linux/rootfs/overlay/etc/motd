@@ -1,0 +1,8 @@
+
+Welcome to Linux in SVG: a Debian virtual machine emulated in your browser.
+
+Everything runs locally in WebAssembly. Changes live in memory only and are
+lost when the tab is closed or the VM restarts.
+
+Try: uname -a | cat /etc/os-release | df -h | apt update && apt install vim
+

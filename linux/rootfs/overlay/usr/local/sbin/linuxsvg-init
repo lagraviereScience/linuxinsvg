@@ -1,0 +1,44 @@
+#!/bin/sh
+# Linux in SVG — system initialisation.
+# Runs as the child of tini (PID 1), which reaps orphaned processes.
+# The kernel has already mounted the 9p root file system and devtmpfs.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+mountpoint -q /proc || mount -t proc -o nosuid,nodev,noexec proc /proc
+mountpoint -q /sys  || mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+mountpoint -q /dev  || mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mount -t devpts -o gid=5,mode=620,ptmxmode=666 devpts /dev/pts
+mount -t tmpfs -o nosuid,nodev,mode=1777 tmpfs /dev/shm
+mount -t tmpfs -o nosuid,nodev,mode=755 tmpfs /run
+mount -t tmpfs -o nosuid,nodev,mode=1777 tmpfs /tmp
+mkdir -p /run/lock /run/user && chmod 1777 /run/lock
+ln -sf /proc/self/fd /dev/fd 2>/dev/null
+ln -sf /proc/self/fd/0 /dev/stdin 2>/dev/null
+ln -sf /proc/self/fd/1 /dev/stdout 2>/dev/null
+ln -sf /proc/self/fd/2 /dev/stderr 2>/dev/null
+
+hostname -F /etc/hostname
+# Keep kernel informational messages off the interactive console.
+dmesg -n 4 2>/dev/null || true
+
+# Network: v86's virtual router answers ARP, DHCP and DNS at 192.168.86.1.
+# A static configuration avoids shipping a DHCP client.
+ip link set lo up
+if ip link show eth0 >/dev/null 2>&1; then
+  ip link set eth0 up
+  ip addr add 192.168.86.100/24 dev eth0
+  ip route add default via 192.168.86.1
+fi
+
+: > /var/run/utmp 2>/dev/null || true
+printf '\nLinux in SVG: %s, %s\n\n' "$(uname -sr)" "$(. /etc/os-release && echo "$PRETTY_NAME")" > /dev/ttyS0
+
+# Serial login, respawned forever. Root is logged in automatically: the VM
+# lives in a browser tab and has no password to protect.
+while :; do
+  setsid agetty --autologin root --noclear --keep-baud \
+    115200,38400,9600 ttyS0 xterm-256color >/dev/null 2>&1 \
+    || setsid agetty --autologin root --noclear 115200 ttyS0 xterm-256color
+  sleep 1
+done
