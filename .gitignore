@@ -1,0 +1,18 @@
+# Build outputs (generated, never committed)
+/build/
+/dist/
+/website/dist/
+node_modules/
+*.svg.gz
+*.svg.br
+
+# Test output
+/test-results/
+/playwright-report/
+/tests/browser/.cache/
+
+# Local tooling
+.env
+.env.*
+*.log
+.DS_Store
