@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:lx="https://linuxsvg.lagraviere.science/ns/1"
+     viewBox="0 0 1040 720" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"
+     role="application" aria-label="Linux in SVG virtual machine">
+<title>Linux in SVG · Debian {{DEBIAN_VERSION}} on Linux {{KERNEL_VERSION}}</title>
+<desc>A Debian {{DEBIAN_VERSION}} (i386) virtual machine running Linux {{KERNEL_VERSION}} in the v86
+x86 emulator, compiled to WebAssembly. Everything needed to boot is embedded in this file.
+Open it directly in a desktop browser tab; image viewers and HTML img elements do not run
+its program. Version {{VERSION}} ({{COMMIT}}). https://linuxsvg.lagraviere.science</desc>
+<metadata>
+  <lx:build version="{{VERSION}}" commit="{{COMMIT}}" date="{{BUILD_DATE}}"
+            kernel="{{KERNEL_VERSION}}" debian="{{DEBIAN_VERSION}}" emulator="v86 {{V86_VERSION}}"/>
+</metadata>
+<style>{{STYLE}}</style>
+<rect class="bg" x="-2000" y="-2000" width="5040" height="4720"/>
+
+<g id="header">
+  <g transform="translate(36 20)" aria-hidden="true">
+    <rect width="34" height="26" rx="5" class="logo-frame"/>
+    <path d="M7 9l6 4-6 4M16 18h10" class="logo-glyph"/>
+  </g>
+  <text x="84" y="40" class="title">Linux in SVG</text>
+  <text id="subtitle" x="84" y="58" class="subtitle">Debian {{DEBIAN_VERSION}} · Linux {{KERNEL_VERSION}} · i386 · v86/WebAssembly</text>
+  <g id="chip" transform="translate(470 22)">
+    <rect width="150" height="28" rx="14" class="chip"/>
+    <circle id="chip-dot" cx="18" cy="14" r="5" class="dot-wait"/>
+    <text id="chip-text" x="32" y="19" class="chip-text">Loading</text>
+  </g>
+  <g id="btn-net" class="btn" tabindex="0" role="button" aria-label="Toggle networking" transform="translate(636 20)">
+    <rect width="132" height="32" rx="7"/><text id="btn-net-text" x="66" y="21">Network: on</text>
+  </g>
+  <g id="btn-pause" class="btn" tabindex="0" role="button" aria-label="Pause or resume the VM" transform="translate(778 20)">
+    <rect width="104" height="32" rx="7"/><text id="btn-pause-text" x="52" y="21">Pause</text>
+  </g>
+  <g id="btn-restart" class="btn" tabindex="0" role="button" aria-label="Restart the VM" transform="translate(892 20)">
+    <rect width="112" height="32" rx="7"/><text x="56" y="21">Restart</text>
+  </g>
+</g>
+
+<g id="screen" tabindex="0" role="log" aria-label="Linux serial console" aria-live="off">
+  <rect x="24" y="76" width="992" height="600" rx="10" class="screen"/>
+  <g id="rows" transform="translate(40 92)" xml:space="preserve"/>
+  <rect id="cursor" x="40" y="92" width="12" height="24" class="cursor" visibility="hidden"/>
+  <rect id="scrollbar" x="1006" y="92" width="4" height="0" rx="2" class="scrollbar"/>
+</g>
+
+<g id="footer">
+  <text id="stats" x="36" y="702" class="footer">Starting…</text>
+  <text id="hint" x="1004" y="702" text-anchor="end" class="footer">Click the console and type · Shift+PgUp/PgDn scrolls · state is lost on restart</text>
+</g>
+
+<g id="overlay">
+  <rect x="24" y="76" width="992" height="600" rx="10" class="overlay-bg"/>
+  <text id="ov-title" x="520" y="330" text-anchor="middle" class="ov-title">This SVG is a Linux computer</text>
+  <text id="ov-line1" x="520" y="368" text-anchor="middle" class="ov-text">Open the file directly in a desktop browser tab, with JavaScript enabled.</text>
+  <text id="ov-line2" x="520" y="394" text-anchor="middle" class="ov-text">Image viewers and HTML &lt;img&gt; elements display it without running it.</text>
+  <rect id="ov-bar-bg" x="360" y="430" width="320" height="6" rx="3" class="bar-bg" visibility="hidden"/>
+  <rect id="ov-bar" x="360" y="430" width="0" height="6" rx="3" class="bar" visibility="hidden"/>
+</g>
+
+{{SCRIPTS}}
+{{DATA}}
+</svg>

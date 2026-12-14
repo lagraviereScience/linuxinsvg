@@ -1,0 +1,27 @@
+svg { background: #0e1117; }
+text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #d7dce5; }
+.bg { fill: #0e1117; }
+.logo-frame { fill: none; stroke: #5eead4; stroke-width: 2.4; }
+.logo-glyph { fill: none; stroke: #5eead4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.title { font-size: 22px; font-weight: 650; letter-spacing: -0.3px; fill: #f1f5f9; }
+.subtitle { font-size: 12.5px; fill: #8b95a7; }
+.chip { fill: #161b24; stroke: #2a3140; }
+.chip-text { font-size: 13px; fill: #cbd5e1; }
+.dot-wait { fill: #fbbf24; } .dot-ok { fill: #34d399; } .dot-err { fill: #f87171; } .dot-pause { fill: #94a3b8; }
+.btn { cursor: pointer; outline: none; }
+.btn rect { fill: #161b24; stroke: #2a3140; }
+.btn text { font-size: 13.5px; text-anchor: middle; fill: #d7dce5; pointer-events: none; }
+.btn:hover rect, .btn:focus-visible rect { fill: #1e2533; stroke: #5eead4; }
+.btn.disabled { opacity: 0.45; cursor: default; }
+.screen { fill: #0b0d12; stroke: #222938; }
+#screen { outline: none; }
+#screen:focus .screen { stroke: #2dd4bf; }
+#rows text { font-family: ui-monospace, "DejaVu Sans Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 19px; fill: #d7dce5; white-space: pre; }
+.cursor { fill: #5eead4; opacity: 0.75; }
+.scrollbar { fill: #3b4457; }
+.footer { font-size: 12.5px; fill: #7c879a; }
+.overlay-bg { fill: #0b0d12; opacity: 0.97; }
+.ov-title { font-size: 26px; font-weight: 650; fill: #f1f5f9; }
+.ov-text { font-size: 15px; fill: #9aa4b5; }
+.ov-error { fill: #fca5a5; }
+.bar-bg { fill: #1f2633; } .bar { fill: #2dd4bf; }
