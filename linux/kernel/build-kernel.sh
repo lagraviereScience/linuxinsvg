@@ -7,8 +7,8 @@ set -euo pipefail
 
 KERNEL_VERSION=6.8.12
 KERNEL_SHA256=19b31956d229b5b9ca5671fa1c74320179682a3d8d00fc86794114b21da86039
-# debian:trixie-20261208-slim, pinned by digest for reproducibility.
-BUILDER_IMAGE="${BUILDER_IMAGE:-debian:trixie-slim}"
+# debian:trixie-slim as of 2026-12-14, pinned by digest.
+BUILDER_IMAGE="${BUILDER_IMAGE:-debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0}"
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 cache="${1:-${LINUXSVG_CACHE:-$repo/build/cache}}/kernel"
