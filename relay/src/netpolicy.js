@@ -15,7 +15,7 @@ const NON_PUBLIC_V4 = [
   "224.0.0.0/4", "240.0.0.0/4",
 ];
 
-export function createPolicy({ allowedPorts, blockedCidrs = [] }) {
+export function createPolicy({ allowedPorts, blockedCidrs = [], selfHostnames = [] }, resolver = lookup) {
   const blocked = new BlockList();
   for (const cidr of [...NON_PUBLIC_V4, ...blockedCidrs]) {
     const [addr, bits = "32"] = cidr.split("/");
@@ -23,11 +23,32 @@ export function createPolicy({ allowedPorts, blockedCidrs = [] }) {
     blocked.addSubnet(addr, Number(bits), "ipv4");
   }
   const ports = new Set(allowedPorts);
+  // Current addresses of this deployment's own host names: connecting to
+  // them would loop back into the reverse proxy from inside the network.
+  let selfAddresses = new Set();
+  async function refreshSelf() {
+    const next = new Set();
+    for (const name of selfHostnames) {
+      try {
+        for (const a of await resolver(name, { all: true, family: 4 })) next.add(a.address);
+      } catch { /* keep going: a failed lookup must not unblock anything */ }
+    }
+    if (next.size || !selfHostnames.length) selfAddresses = next;
+  }
+  let timer = null;
+  if (selfHostnames.length) {
+    refreshSelf();
+    timer = setInterval(refreshSelf, 5 * 60000);
+    timer.unref();
+  }
 
-  const isPublicV4 = ip => isIPv4(ip) && !blocked.check(ip, "ipv4");
+  const isPublicV4 = ip => isIPv4(ip) && !blocked.check(ip, "ipv4") && !selfAddresses.has(ip);
 
   return {
     isPublicV4,
+    refreshSelf,
+    selfAddresses: () => [...selfAddresses],
+    close: () => timer && clearInterval(timer),
     portAllowed: port => ports.has(port),
     // Returns a vetted IPv4 address or throws an Error with a `reason`.
     async resolve(host) {
@@ -39,7 +60,7 @@ export function createPolicy({ allowedPorts, blockedCidrs = [] }) {
         addrs = [host];
       } else {
         try {
-          addrs = (await lookup(host, { all: true, family: 4 })).map(a => a.address);
+          addrs = (await resolver(host, { all: true, family: 4 })).map(a => a.address);
         } catch {
           throw Object.assign(new Error("resolution failed"), { reason: "unreachable" });
         }

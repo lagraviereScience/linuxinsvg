@@ -22,6 +22,9 @@ export function loadConfig() {
     // Extra destinations to refuse besides non-public ranges, e.g. the
     // host's own public address (prevents hair-pinning into local services).
     blockedCidrs: list("BLOCKED_CIDRS", ""),
+    // Host names of this deployment. Their current addresses are refused
+    // too, re-resolved every few minutes, so a dynamic public IP is covered.
+    selfHostnames: list("SELF_HOSTNAMES", "linuxsvg.lagraviere.science"),
     maxSessions: int("MAX_SESSIONS", 200),
     maxSessionsPerIp: int("MAX_SESSIONS_PER_IP", 3),
     maxStreamsPerSession: int("MAX_STREAMS_PER_SESSION", 48),

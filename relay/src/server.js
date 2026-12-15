@@ -130,6 +130,7 @@ export function createRelay(config = loadConfig(), overrides = {}) {
     async close() {
       for (const s of [...sessions]) s.close("shutdown");
       connectLimiter.close();
+      if (policy.close) policy.close();
       dnsLimiter.close();
       await new Promise(resolve => server.close(resolve));
     },

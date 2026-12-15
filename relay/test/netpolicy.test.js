@@ -39,3 +39,13 @@ test("resolve() refuses names that resolve to private addresses", async () => {
 test("resolve() returns literal public addresses unchanged", async () => {
   assert.equal(await policy.resolve("1.1.1.1"), "1.1.1.1");
 });
+
+test("addresses of the deployment's own host names are refused", async () => {
+  const fake = async name => name === "self.test" ? [{ address: "93.184.215.14" }] : [];
+  const p = createPolicy({ allowedPorts: [443], selfHostnames: ["self.test"] }, fake);
+  await p.refreshSelf();
+  assert.equal(p.isPublicV4("93.184.215.14"), false);
+  assert.equal(p.isPublicV4("93.184.215.15"), true);
+  await assert.rejects(p.resolve("93.184.215.14"), e => e.reason === "blocked");
+  p.close();
+});

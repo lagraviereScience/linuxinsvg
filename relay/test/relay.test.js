@@ -12,7 +12,7 @@ let relay, url, echo, echoPort, upstream, upstreamUrl;
 
 const baseConfig = {
   port: 0, host: "127.0.0.1", allowedOrigins: ["null", "https://linuxsvg.lagraviere.science"],
-  trustedProxies: [], allowedPorts: [80, 443], blockedCidrs: [], maxSessions: 10, maxSessionsPerIp: 2,
+  trustedProxies: [], allowedPorts: [80, 443], blockedCidrs: [], selfHostnames: [], maxSessions: 10, maxSessionsPerIp: 2,
   maxStreamsPerSession: 4, connectsPerMinutePerIp: 50, dnsQueriesPerMinutePerIp: 5,
   sessionBytesLimit: 1 << 20, sessionBytesPerSecond: 1 << 20, connectTimeoutMs: 2000,
   streamIdleMs: 5000, sessionIdleMs: 10000, sessionMaxMs: 60000, streamBuffer: 8,
