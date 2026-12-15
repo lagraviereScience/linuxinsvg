@@ -1,0 +1,89 @@
+# Linux in SVG — production stack "proglinuxinsvg" (Docker Compose
+# specification). Deployed through Portainer; see docs/16-docker-deployment.md.
+#
+# Images are built locally (scripts/build-images.sh) because Portainer cannot
+# build from this repository's path. Traefik terminates TLS and reaches both
+# services over the external network linuxsvg_ingress (172.16.33.0/24),
+# created by deploy/create-network.sh. No host port is published.
+name: proglinuxinsvg
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+networks:
+  linuxsvg_ingress:
+    external: true
+    name: linuxsvg_ingress
+
+services:
+  web:
+    <<: *hardening
+    image: ${WEB_IMAGE:-linuxinsvg-web:latest}
+    container_name: linuxinsvg-web
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    networks: [linuxsvg_ingress]
+    mem_limit: 256m
+    cpus: 2
+    pids_limit: 256
+    stop_grace_period: 10s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=linuxsvg_ingress"
+      - "traefik.http.routers.linuxsvg.rule=Host(`${LINUXSVG_HOST:-linuxsvg.lagraviere.science}`)"
+      - "traefik.http.routers.linuxsvg.entrypoints=websecure"
+      - "traefik.http.routers.linuxsvg.tls.certresolver=myresolver"
+      - "traefik.http.routers.linuxsvg.service=linuxsvg"
+      - "traefik.http.services.linuxsvg.loadbalancer.server.port=8080"
+
+  relay:
+    <<: *hardening
+    image: ${RELAY_IMAGE:-linuxinsvg-relay:latest}
+    container_name: linuxinsvg-relay
+    init: true
+    networks: [linuxsvg_ingress]
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    ulimits:
+      nofile: { soft: 8192, hard: 8192 }
+    stop_grace_period: 10s
+    environment:
+      ALLOWED_ORIGINS: "https://${LINUXSVG_HOST:-linuxsvg.lagraviere.science},null"
+      TRUSTED_PROXIES: "172.16.33.0/24"
+      SELF_HOSTNAMES: "${LINUXSVG_HOST:-linuxsvg.lagraviere.science},${SELF_EXTRA_HOSTNAMES:-lagraviere.science}"
+      BLOCKED_CIDRS: "${RELAY_BLOCKED_CIDRS:-}"
+      ALLOWED_PORTS: "${RELAY_ALLOWED_PORTS:-80,443}"
+      MAX_SESSIONS: "${RELAY_MAX_SESSIONS:-200}"
+      MAX_SESSIONS_PER_IP: "${RELAY_MAX_SESSIONS_PER_IP:-3}"
+      SESSION_BYTES_PER_SECOND: "${RELAY_SESSION_BYTES_PER_SECOND:-4194304}"
+      SESSION_BYTES_LIMIT: "${RELAY_SESSION_BYTES_LIMIT:-1073741824}"
+      DOH_UPSTREAM: "${RELAY_DOH_UPSTREAM:-https://cloudflare-dns.com/dns-query}"
+      LOG_LEVEL: "info"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=linuxsvg_ingress"
+      - "traefik.http.routers.linuxsvg-relay.rule=Host(`${LINUXSVG_HOST:-linuxsvg.lagraviere.science}`) && (PathPrefix(`/wisp/`) || Path(`/dns-query`))"
+      - "traefik.http.routers.linuxsvg-relay.priority=100"
+      - "traefik.http.routers.linuxsvg-relay.entrypoints=websecure"
+      - "traefik.http.routers.linuxsvg-relay.tls.certresolver=myresolver"
+      - "traefik.http.routers.linuxsvg-relay.service=linuxsvg-relay"
+      - "traefik.http.services.linuxsvg-relay.loadbalancer.server.port=8080"

@@ -1,0 +1,11 @@
+# Only what the web image needs: docs, website sources, package manifests,
+# the nginx configuration and the generated SVG with its manifest.
+*
+!package.json
+!package-lock.json
+!docs/
+!website/
+website/dist/
+!deploy/nginx/
+!build/svg/linux.svg
+!build/svg/manifest.json

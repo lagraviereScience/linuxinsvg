@@ -36,7 +36,11 @@ test("the SVG boots Debian and runs commands from the keyboard", async ({ page }
 
   const memory = await page.evaluate(() => (performance.memory ? performance.memory.usedJSHeapSize : null));
   const stats = await page.evaluate(() => ({ storage: window.linuxsvg.storage.stats, integrity: window.linuxsvg.integrity }));
-  const external = log.requests.filter(u => !u.startsWith("file:") && !u.startsWith("data:") && !u.startsWith("blob:"));
+  // Anything but the SVG itself, data: and blob: URLs (and the favicon a
+  // browser may request by itself) would be an external boot dependency.
+  const self = new URL(SVG_FILE).href.split("#")[0];
+  const external = log.requests.filter(u => !u.startsWith("file:") && !u.startsWith("data:") && !u.startsWith("blob:") &&
+    u.split("#")[0] !== self && !u.endsWith("/favicon.ico"));
   info.attachments.push({ name: "results", contentType: "application/json",
     body: Buffer.from(JSON.stringify({ wall, timings, results, memory, stats, external, errors: log.errors }, null, 2)) });
   console.log(JSON.stringify({ browser: info.project.name, wallSeconds: wall, timings, memory, stats, external, errors: log.errors }));
