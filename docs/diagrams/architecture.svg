@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
+  <title>Linux in SVG architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b95a7"/></marker>
+    <style>
+      .box{fill:#161b24;stroke:#2a3140;stroke-width:1.5}
+      .hl{fill:#10262a;stroke:#2dd4bf;stroke-width:1.5}
+      .t{fill:#f1f5f9;font-weight:600}
+      .s{fill:#9aa4b5;font-size:12.5px}
+      .l{stroke:#8b95a7;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#8b95a7;stroke-width:1.6;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+      .cap{fill:#5eead4;font-size:12px;letter-spacing:.06em}
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#0b0d12"/>
+
+  <!-- Browser tab -->
+  <rect x="20" y="20" width="640" height="500" rx="12" fill="none" stroke="#2a3140" stroke-dasharray="6 5"/>
+  <text x="36" y="44" class="cap">BROWSER TAB (linux.svg opened as a document)</text>
+
+  <rect x="40" y="60" width="600" height="92" rx="10" class="box"/>
+  <text x="56" y="84" class="t">SVG document</text>
+  <text x="56" y="104" class="s">Markup, styles and scripts: boot controller, LXFS reader, SVG terminal renderer,</text>
+  <text x="56" y="122" class="s">keyboard map, xterm.js parser, libv86.js. Data: Base64 parts with SHA-256 digests</text>
+  <text x="56" y="140" class="s">(SeaBIOS, VGA BIOS, v86.wasm, bzImage, root file system image).</text>
+
+  <rect x="40" y="176" width="600" height="190" rx="10" class="hl"/>
+  <text x="56" y="200" class="t">v86 (x86 → WebAssembly JIT)</text>
+  <text x="56" y="219" class="s">Emulated i386 PC, 512 MiB RAM</text>
+  <rect x="56" y="232" width="128" height="52" rx="8" class="box"/><text x="68" y="254" class="t" font-size="13">CPU + RAM</text><text x="68" y="272" class="s">SeaBIOS</text>
+  <rect x="196" y="232" width="128" height="52" rx="8" class="box"/><text x="208" y="254" class="t" font-size="13">16550 UART</text><text x="208" y="272" class="s">ttyS0 console</text>
+  <rect x="336" y="232" width="138" height="52" rx="8" class="box"/><text x="348" y="254" class="t" font-size="13">virtio-9p</text><text x="348" y="272" class="s">root file system</text>
+  <rect x="486" y="232" width="138" height="52" rx="8" class="box"/><text x="498" y="254" class="t" font-size="13">virtio-net</text><text x="498" y="272" class="s">user-space TCP/IP</text>
+  <rect x="56" y="296" width="568" height="56" rx="8" class="box"/>
+  <text x="70" y="319" class="t" font-size="13">Guest: Linux 6.8.12 (i386) → 9p root → tini → linuxsvg-init → agetty → bash</text>
+  <text x="70" y="339" class="s">Debian 13.8 userspace: apt, dpkg, coreutils, curl, iproute2, procps …</text>
+
+  <rect x="40" y="390" width="290" height="110" rx="10" class="box"/>
+  <text x="56" y="414" class="t">SVG terminal</text>
+  <text x="56" y="434" class="s">80×24 cells drawn as SVG text;</text>
+  <text x="56" y="452" class="s">keystrokes → serial port bytes</text>
+
+  <rect x="350" y="390" width="290" height="110" rx="10" class="box"/>
+  <text x="366" y="414" class="t">LXFS storage back end</text>
+  <text x="366" y="434" class="s">fs2json index + 4 MiB zstd chunks,</text>
+  <text x="366" y="452" class="s">decoded on demand by v86's zstd</text>
+
+  <path d="M260 284 L185 388" class="l"/>
+  <path d="M405 284 L470 388" class="l"/>
+
+  <!-- Server side -->
+  <text x="700" y="44" class="cap">linuxsvg.lagraviere.science</text>
+  <rect x="690" y="60" width="250" height="92" rx="10" class="box"/>
+  <text x="706" y="84" class="t">Static web server</text>
+  <text x="706" y="104" class="s">Website, docs and linux.svg</text>
+  <text x="706" y="122" class="s">(downloaded once; optional:</text>
+  <text x="706" y="140" class="s">the file also works from disk)</text>
+
+  <rect x="690" y="216" width="250" height="118" rx="10" class="box"/>
+  <text x="706" y="240" class="t">Network relay</text>
+  <text x="706" y="260" class="s">WISP over WebSocket: TCP to public</text>
+  <text x="706" y="278" class="s">IPv4 on ports 80/443 only</text>
+  <text x="706" y="296" class="s">DNS-over-HTTPS endpoint</text>
+  <text x="706" y="314" class="s">Rate, size and time limits</text>
+
+  <rect x="690" y="390" width="250" height="70" rx="10" class="box"/>
+  <text x="706" y="414" class="t">Internet</text>
+  <text x="706" y="434" class="s">deb.debian.org, web servers …</text>
+
+  <path d="M688 106 L642 106" class="d"/>
+  <text x="646" y="98" class="s" font-size="11">HTTPS</text>
+  <path d="M626 258 L688 258" class="l"/>
+  <text x="634" y="250" class="s" font-size="11">wss</text>
+  <path d="M815 336 L815 388" class="l"/>
+</svg>

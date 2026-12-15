@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+  <title>Boot sequence</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+    <style>.b{fill:#161b24;stroke:#2a3140;stroke-width:1.5}.t{fill:#f1f5f9;font-weight:600}.s{fill:#9aa4b5;font-size:12px}.l{stroke:#5eead4;stroke-width:1.8;marker-end:url(#a)}</style>
+  </defs>
+  <rect width="960" height="300" fill="#0b0d12"/>
+  <g transform="translate(20 40)">
+    <rect width="168" height="200" rx="10" class="b"/>
+    <text x="14" y="26" class="t">1. Unpack</text>
+    <text x="14" y="50" class="s">Wait for the document</text>
+    <text x="14" y="68" class="s">to finish parsing</text>
+    <text x="14" y="92" class="s">Decode Base64 parts</text>
+    <text x="14" y="116" class="s">Check SHA-256 of BIOS,</text>
+    <text x="14" y="134" class="s">VGA BIOS, wasm, kernel,</text>
+    <text x="14" y="152" class="s">root image</text>
+  </g>
+  <g transform="translate(208 40)">
+    <rect width="168" height="200" rx="10" class="b"/>
+    <text x="14" y="26" class="t">2. Emulator</text>
+    <text x="14" y="50" class="s">Instantiate v86.wasm</text>
+    <text x="14" y="74" class="s">Create PC: 512 MiB,</text>
+    <text x="14" y="92" class="s">UART, virtio-9p,</text>
+    <text x="14" y="110" class="s">virtio-net (optional)</text>
+    <text x="14" y="134" class="s">Mount LXFS index into</text>
+    <text x="14" y="152" class="s">the 9p file system</text>
+  </g>
+  <g transform="translate(396 40)">
+    <rect width="168" height="200" rx="10" class="b"/>
+    <text x="14" y="26" class="t">3. Firmware</text>
+    <text x="14" y="50" class="s">SeaBIOS initialises</text>
+    <text x="14" y="68" class="s">the emulated PC</text>
+    <text x="14" y="92" class="s">v86 loads bzImage with</text>
+    <text x="14" y="110" class="s">the kernel command line</text>
+    <text x="14" y="134" class="s">(Linux boot protocol)</text>
+  </g>
+  <g transform="translate(584 40)">
+    <rect width="168" height="200" rx="10" class="b"/>
+    <text x="14" y="26" class="t">4. Kernel</text>
+    <text x="14" y="50" class="s">Decompress, probe PCI</text>
+    <text x="14" y="74" class="s">root=host9p</text>
+    <text x="14" y="92" class="s">rootfstype=9p</text>
+    <text x="14" y="110" class="s">trans=virtio</text>
+    <text x="14" y="134" class="s">devtmpfs on /dev</text>
+    <text x="14" y="158" class="s">exec /usr/bin/tini</text>
+  </g>
+  <g transform="translate(772 40)">
+    <rect width="168" height="200" rx="10" class="b"/>
+    <text x="14" y="26" class="t">5. Userspace</text>
+    <text x="14" y="50" class="s">linuxsvg-init: proc,</text>
+    <text x="14" y="68" class="s">sys, pts, tmpfs, eth0</text>
+    <text x="14" y="92" class="s">agetty --autologin root</text>
+    <text x="14" y="110" class="s">on ttyS0</text>
+    <text x="14" y="134" class="s">bash prompt</text>
+    <text x="14" y="158" class="s">root@linuxsvg:~#</text>
+  </g>
+  <path d="M188 140 H206" class="l"/><path d="M376 140 H394" class="l"/><path d="M564 140 H582" class="l"/><path d="M752 140 H770" class="l"/>
+  <text x="20" y="280" class="s">All five stages run inside the browser tab. Stage 1 takes a few seconds; stages 3–5 take seconds to tens of seconds depending on the CPU.</text>
+</svg>

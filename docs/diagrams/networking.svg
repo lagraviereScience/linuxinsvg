@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+  <title>Networking path</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b95a7"/></marker>
+    <style>.b{fill:#161b24;stroke:#2a3140;stroke-width:1.5}.h{fill:#10262a;stroke:#2dd4bf;stroke-width:1.5}.t{fill:#f1f5f9;font-weight:600}.s{fill:#9aa4b5;font-size:12px}.l{stroke:#8b95a7;stroke-width:1.6;fill:none;marker-end:url(#a);marker-start:url(#a)}</style>
+  </defs>
+  <rect width="960" height="330" fill="#0b0d12"/>
+  <g transform="translate(20 30)"><rect width="200" height="130" rx="10" class="b"/>
+    <text x="14" y="26" class="t">Guest Linux</text>
+    <text x="14" y="50" class="s">eth0 192.168.86.100/24</text>
+    <text x="14" y="68" class="s">gateway + DNS 192.168.86.1</text>
+    <text x="14" y="92" class="s">TCP/IP stack of the kernel</text>
+    <text x="14" y="110" class="s">virtio-net driver</text></g>
+  <g transform="translate(270 30)"><rect width="220" height="130" rx="10" class="h"/>
+    <text x="14" y="26" class="t">v86 virtual router (JS)</text>
+    <text x="14" y="50" class="s">ARP, DHCP, ICMP echo</text>
+    <text x="14" y="68" class="s">TCP state machine: one WISP</text>
+    <text x="14" y="86" class="s">stream per guest connection</text>
+    <text x="14" y="104" class="s">UDP/53 → DNS-over-HTTPS</text></g>
+  <g transform="translate(540 30)"><rect width="190" height="130" rx="10" class="b"/>
+    <text x="14" y="26" class="t">Relay (Node.js)</text>
+    <text x="14" y="50" class="s">/wisp/ WebSocket</text>
+    <text x="14" y="68" class="s">/dns-query (RFC 8484)</text>
+    <text x="14" y="92" class="s">Origin check, limits,</text>
+    <text x="14" y="110" class="s">destination policy</text></g>
+  <g transform="translate(780 30)"><rect width="160" height="130" rx="10" class="b"/>
+    <text x="14" y="26" class="t">Internet</text>
+    <text x="14" y="50" class="s">Public IPv4 only</text>
+    <text x="14" y="68" class="s">TCP 80 and 443</text>
+    <text x="14" y="92" class="s">Upstream DoH</text>
+    <text x="14" y="110" class="s">resolver</text></g>
+  <path d="M222 95 H268" class="l"/><path d="M492 95 H538" class="l"/><path d="M732 95 H778" class="l"/>
+  <text x="226" y="86" class="s" font-size="11">frames</text><text x="496" y="86" class="s" font-size="11">wss</text><text x="736" y="86" class="s" font-size="11">TCP</text>
+  <g transform="translate(20 190)">
+    <text class="t" y="0">Refused by the relay</text>
+    <text class="s" y="22">Private, loopback, link-local, CGNAT, multicast and reserved IPv4 ranges; the host's own public address; IPv6;</text>
+    <text class="s" y="40">every TCP port except 80 and 443; UDP streams; connections from other web origins; more than 3 sessions per client,</text>
+    <text class="s" y="58">48 streams per session or 300 new connections per minute per client; sessions idle for 15 minutes, older than 4 hours</text>
+    <text class="s" y="76">or past 1 GiB of traffic. Downloads are throttled to 4 MiB/s per session.</text>
+    <text class="t" y="108">Never possible</text>
+    <text class="s" y="130">Inbound connections to the VM. The relay only opens outbound connections on behalf of a session.</text>
+  </g>
+</svg>

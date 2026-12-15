@@ -13,3 +13,41 @@ Concise, chronological notes so the work is easy to follow and resume.
   Docker container instead.
 - DNS: `linuxsvg.lagraviere.science` already resolves (wildcard) to the host's
   public address.
+
+## 2026-12-14 — Phase 2: reference analysis and architecture
+
+- Downloaded and dissected the reference SVG (outside the repository): v86,
+  xterm.js, a prebuilt v86 buildroot kernel 6.8.12, a gzip'd fs2json root
+  image, a third-party public WISP relay. Notes in
+  `docs/architecture/reference-analysis.md`.
+- Chose v86 (no SharedArrayBuffer, works from `file://`), own kernel build,
+  9p root without initramfs, own relay. ADR 0001.
+
+## 2026-12-14/15 — Phases 3–4: Linux and the SVG
+
+- Kernel: tinyconfig + fragment. Three boot failures fixed: 9p tag is
+  `host9p` (v86 fixed name); `COMPAT_32BIT_TIME` needed (Debian i386 kept
+  32-bit time_t, `tini` got ENOSYS); IO-APIC setup crashes under v86's MP
+  table, so no APIC.
+- Root file system: mmdebstrap minbase from snapshot 20261213T000000Z, 105 MB
+  tar. Overlay file modes initially leaked the checkout's umask; now set
+  explicitly.
+- LXFS image: 4 MiB zstd chunks (31 MB) instead of one gzip stream (41 MB);
+  LRU of decoded chunks by bytes (64 MiB). A 6-chunk LRU decoded 460 MiB to
+  reach the shell; the byte budget brought it to 77 MiB.
+- SVG: two browser-only bugs found by Playwright: control characters in
+  xterm.js are illegal XML (escaped), and inline scripts ran before the data
+  elements were parsed (now waits for DOMContentLoaded).
+- Shell in about 7 s in Chromium and Firefox from `file://`.
+
+## 2026-12-15 — Phases 5–8: networking, website, Docker, deployment
+
+- Relay: WISP v1 + DoH. Tested end to end with the Node harness (`apt
+  install vim` in 143 s). Added self-address blocking (hair-pin protection).
+- Production CSP for the SVG needed `worker-src blob:` (v86's timer loop) and
+  `img-src 'self'` (Firefox's automatic favicon request).
+- Network `linuxsvg_ingress` 172.16.33.0/24 created; Traefik attached live
+  (`docker network connect`, no restart). Stack 7's file was NOT modified:
+  if Traefik is recreated from it, rerun `deploy/create-network.sh`.
+- Portainer stack `proglinuxinsvg` (id 201) created on endpoint 6, both
+  containers healthy, Let's Encrypt certificate issued.
