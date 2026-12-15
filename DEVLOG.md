@@ -51,3 +51,19 @@ Concise, chronological notes so the work is easy to follow and resume.
   if Traefik is recreated from it, rerun `deploy/create-network.sh`.
 - Portainer stack `proglinuxinsvg` (id 201) created on endpoint 6, both
   containers healthy, Let's Encrypt certificate issued.
+
+## 2026-12-15 — Phase 9: validation
+
+- Production (commit 1d0a102): site, docs, SVG, DoH and WISP reachable over
+  HTTPS with a Let's Encrypt certificate; containers healthy after
+  `docker restart`.
+- Browser tests: boot/keyboard/restart pass in Chromium, Firefox and WebKit
+  (file://, and HTTP with production headers); offline boot passes in
+  Chromium and Firefox with `--network none`; networking passes in Chromium
+  and Firefox against production (apt install vim 72 s / 90 s); website tests
+  12/12 in three engines.
+- Benchmarks (Xeon E5-2680 v4): shell 6.0 s (Chromium) / 6.2 s (Firefox)
+  after navigation; details in docs/12-performance-considerations.md.
+- Infrastructure check: the 87 containers running before deployment are all
+  still running, none unhealthy; Traefik was not restarted; stack 7's
+  definition is byte-identical to the pre-deployment backup.
