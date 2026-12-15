@@ -16,6 +16,7 @@
     "v86": "0.5.494"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.0",
+    "marked": "18.4.1"
   }
 }

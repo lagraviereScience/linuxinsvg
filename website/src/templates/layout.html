@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="{{BODY_CLASS}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><svg width="26" height="20" viewBox="0 0 34 26" aria-hidden="true"><rect x="1.2" y="1.2" width="31.6" height="23.6" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 9l6 4-6 4M16 18h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Linux in SVG</a>
+    <button class="menu" id="menu" aria-label="Toggle documentation menu" aria-controls="sidebar" aria-expanded="false">Menu</button>
+    <nav class="links" aria-label="Main">
+      <a href="/docs/">Documentation</a>
+      <a href="{{REPO}}" rel="noopener">GitHub</a>
+      <a class="cta-small" href="/linux.svg" target="_blank" rel="noopener">Launch Linux</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{BODY}}
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">Linux in SVG</p>
+      <p>A Linux virtual machine distributed as one SVG file. An independent project; not affiliated with Debian, the Linux Foundation or the v86 project.</p>
+    </div>
+    <div>
+      <p class="footer-title">Project</p>
+      <ul>
+        <li><a href="/docs/">Documentation</a></li>
+        <li><a href="{{REPO}}" rel="noopener">Source code on GitHub</a></li>
+        <li><a href="/linux.svg" download="linux.svg">Download linux.svg ({{SVG_SIZE}})</a></li>
+        <li><a href="/docs/security-model/">Security model</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Licensing</p>
+      <p>Project code: MIT. The SVG also contains the Linux kernel (GPL-2.0), Debian packages (various free licences), v86 (BSD-2-Clause), SeaBIOS (LGPL-3.0) and xterm.js (MIT). <a href="/docs/dependencies-and-licensing/">Details and source code</a>.</p>
+    </div>
+  </div>
+  <div class="wrap footer-version"><span>{{VERSION_LINE}}</span></div>
+</footer>
+</body>
+</html>

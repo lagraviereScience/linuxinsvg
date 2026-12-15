@@ -1,0 +1,81 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Linux {{KERNEL}} · Debian {{DEBIAN}} · x86 in WebAssembly</p>
+      <h1>Linux in SVG</h1>
+      <p class="lede">A complete Linux virtual machine, running directly in your browser and distributed as a single SVG file.</p>
+      <p>Open one image file and a PC boots inside it: an emulated i386 processor runs a real Linux kernel, which mounts a real Debian root file system and gives you a root shell. Everything is embedded in the file and runs on your computer; no server runs Linux for you.</p>
+      <div class="actions">
+        <a class="cta" href="/linux.svg" target="_blank" rel="noopener">Launch Linux</a>
+        <a class="secondary" href="/docs/">Read how it works</a>
+      </div>
+      <p class="note">Opens in a new tab and downloads {{SVG_SIZE}} once. Desktop Chrome, Edge or Firefox recommended. The machine is slow by design: it emulates every x86 instruction.</p>
+    </div>
+    <div class="hero-shot" aria-hidden="true">
+      <div class="term">
+        <div class="term-bar"><span></span><span></span><span></span><em>linux.svg</em></div>
+<pre><b class="g">root@linuxsvg</b>:<b class="b">~</b># uname -a
+Linux linuxsvg {{KERNEL}} #1 i686 GNU/Linux
+<b class="g">root@linuxsvg</b>:<b class="b">~</b># cat /etc/debian_version
+{{DEBIAN}}
+<b class="g">root@linuxsvg</b>:<b class="b">~</b># apt install vim
+Reading package lists... Done
+Setting up vim (2:9.1.1230-2+deb13u2) ...
+<b class="g">root@linuxsvg</b>:<b class="b">~</b># <i></i></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap features" aria-labelledby="features-title">
+  <h2 id="features-title">What is inside the file</h2>
+  <div class="grid">
+    <article><h3>An actual Linux kernel</h3><p>Linux {{KERNEL}}, compiled from kernel.org sources for 32-bit x86 with a small, published configuration. It boots exactly as it would on a PC.</p></article>
+    <article><h3>A Debian userspace</h3><p>Debian {{DEBIAN}} (trixie) for i386, built with mmdebstrap from official packages: bash, coreutils, apt, dpkg, curl, procps and more.</p></article>
+    <article><h3>x86 emulation in WebAssembly</h3><p>The <a href="https://github.com/copy/v86" rel="noopener">v86</a> emulator translates x86 machine code to WebAssembly at run time and emulates the PC's devices.</p></article>
+    <article><h3>Runs in your browser</h3><p>The CPU, memory, devices and file system all live in the browser tab. Close the tab and the machine is gone.</p></article>
+    <article><h3>One standalone SVG</h3><p>BIOS, kernel, emulator, terminal and the compressed root file system are embedded in <code>linux.svg</code>. Download it and it boots offline.</p></article>
+    <article><h3>Internet access</h3><p>The VM's network card is bridged through a restricted relay, so <code>apt update</code>, <code>apt install vim</code> and <code>curl https://…</code> work. See the <a href="/docs/networking-architecture/">limits</a>.</p></article>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How it works</h2>
+    <p class="section-lede">An SVG document is XML that a browser renders, and like an HTML page it may contain scripts. This one contains a whole computer.</p>
+    <figure class="diagram"><img src="/docs/diagrams/architecture.svg" alt="Architecture: the SVG file contains the UI, v86, the BIOS, the kernel and the root file system; the browser runs v86 in WebAssembly; the guest's network traffic goes through a WebSocket relay." width="960" height="540"></figure>
+    <ol class="steps">
+      <li><strong>Unpack.</strong> The SVG's script decodes the Base64 resources embedded in the document and checks their SHA-256 digests.</li>
+      <li><strong>Emulate.</strong> v86 starts an i386 PC with 512 MiB of RAM, SeaBIOS, a serial port, a virtio network card and a virtio 9p file-sharing device.</li>
+      <li><strong>Boot.</strong> The BIOS loads the Linux kernel, which mounts the Debian tree over 9p as its root file system. File contents are decompressed on demand.</li>
+      <li><strong>Use.</strong> The serial console is drawn as SVG text. Your keystrokes go to the emulated serial port, and the shell is logged in as root.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap try" aria-labelledby="try-title">
+  <h2 id="try-title">Things to try</h2>
+  <div class="grid two">
+<pre><code>uname -a
+cat /etc/os-release
+ps
+df -h
+free -m</code></pre>
+<pre><code>apt update
+apt install vim
+curl -I https://www.debian.org
+getent hosts deb.debian.org</code></pre>
+  </div>
+  <p>Changes live in the tab's memory only. <strong>Restart</strong> boots a fresh machine; <strong>Network</strong> turns the virtual network card off and on.</p>
+</section>
+
+<section class="wrap limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">Honest limits</h2>
+  <ul>
+    <li>It is slow: expect seconds for commands that are instant on a real computer, and minutes for <code>apt install</code>.</li>
+    <li>It is 32-bit (i386) and single-core, with 512 MiB of RAM.</li>
+    <li>Network access only reaches public web servers (TCP ports 80 and 443), through a rate-limited relay; there are no incoming connections.</li>
+    <li>Nothing persists: there is no disk, only memory.</li>
+  </ul>
+  <p><a href="/docs/known-limitations/">All known limitations</a></p>
+</section>
