@@ -9,7 +9,7 @@ mkdir -p "$repo/test-results"
 docker run --rm --init --ipc=host \
   ${PLAYWRIGHT_NETWORK:+--network "$PLAYWRIGHT_NETWORK"} \
   -u "$(id -u):$(id -g)" -e HOME=/tmp \
-  -e SVG_URL="${SVG_URL:-}" -e SITE_URL="${SITE_URL:-}" \
+  -e SVG_URL="${SVG_URL:-}" -e SITE_URL="${SITE_URL:-}" -e OFFLINE="${OFFLINE:-}" \
   -v "$repo:/work:ro" -v "$repo/test-results:/work/test-results" \
   -w /work "$IMAGE" \
   npx playwright test "$@"

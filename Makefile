@@ -56,7 +56,7 @@ test-relay: ## Relay unit and end-to-end tests
 test-boot: ## Boot the VM in v86 under Node.js and run commands
 	node tests/boot/node-boot.mjs
 
-test-browser: ## Playwright tests in Chromium and Firefox (Docker)
+test-browser: ## Playwright tests in Chromium, Firefox and WebKit (Docker)
 	scripts/test-browser.sh
 
 images: ## Build the production Docker images
