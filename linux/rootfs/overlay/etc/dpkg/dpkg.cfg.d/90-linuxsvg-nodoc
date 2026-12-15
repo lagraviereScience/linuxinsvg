@@ -1,8 +1,10 @@
 # Keep the image small: drop documentation and translations, but keep the
-# copyright files that the package licences require.
+# copyright files that the package licences require. Manual pages of packages
+# installed later are kept: excluding them makes update-alternatives print a
+# warning per missing page (e.g. during "apt install vim"). The build removes
+# the manual pages of the base image separately.
 path-exclude /usr/share/doc/*
 path-include /usr/share/doc/*/copyright
-path-exclude /usr/share/man/*
 path-exclude /usr/share/info/*
 path-exclude /usr/share/lintian/*
 path-exclude /usr/share/linda/*
