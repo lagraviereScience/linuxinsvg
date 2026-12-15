@@ -11,6 +11,9 @@ its program. Version {{VERSION}} ({{COMMIT}}). https://linuxsvg.lagraviere.scien
   <lx:build version="{{VERSION}}" commit="{{COMMIT}}" date="{{BUILD_DATE}}"
             kernel="{{KERNEL_VERSION}}" debian="{{DEBIAN_VERSION}}" emulator="v86 {{V86_VERSION}}"/>
 </metadata>
+<!--
+{{NOTICES}}
+-->
 <style>{{STYLE}}</style>
 <rect class="bg" x="-2000" y="-2000" width="5040" height="4720"/>
 

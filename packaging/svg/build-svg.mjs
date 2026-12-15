@@ -114,6 +114,8 @@ const svg = text("packaging/svg/src/template.svg")
   .replaceAll("{{KERNEL_VERSION}}", config.kernel)
   .replaceAll("{{DEBIAN_VERSION}}", config.debian)
   .replaceAll("{{V86_VERSION}}", v86pkg.version)
+  // Third-party notices go in an XML comment, which may not contain "--".
+  .replace("{{NOTICES}}", () => text("packaging/svg/NOTICES.txt").replace(/-{2,}/g, m => "=".repeat(m.length)).trim())
   .replace("{{STYLE}}", text("packaging/svg/src/style.css").trim())
   .replace("{{SCRIPTS}}", () => scripts)
   .replace("{{DATA}}", () => data.join("\n"));
