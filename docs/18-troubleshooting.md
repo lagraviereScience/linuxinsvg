@@ -60,7 +60,7 @@ Failures leave screenshots and traces in `test-results/artifacts/`.
 
 | Symptom | Check |
 | --- | --- |
-| 404 from Traefik | `docker inspect traefik` lists `linuxsvg_ingress`? If not, `deploy/create-network.sh` re-attaches it (for example after Traefik was recreated) |
+| 404 from Traefik | `docker inspect traefik` lists `linuxsvg_ingress`? If not, `deploy/create-network.sh` re-attaches it live; Traefik's stack definition must keep its `linuxsvg_ingress` entry |
 | 502/504 | `deploy/portainer-deploy.py --status`; container health; `docker logs linuxinsvg-web` |
 | Networking fails only in production | `docker logs linuxinsvg-relay` (session and denial events); `curl https://linuxsvg.lagraviere.science/dns-query?dns=…` |
 | Certificate errors | Traefik's logs for the `myresolver` ACME challenge; DNS must point to the host |

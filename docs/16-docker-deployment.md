@@ -52,6 +52,13 @@ The host gives every application its own ingress network inside
 Traefik container to it with `docker network connect` (no restart). The
 labels carry `traefik.docker.network=linuxsvg_ingress`.
 
+To survive Traefik redeployments, the network is also declared in Traefik's
+own stack definition (two lines: an external network and an entry in the
+`traefik` service's networks). Applying that change recreates the Traefik
+container; on 2026-12-15 this interrupted all sites behind it for about 30
+seconds. Backups of the definition before and after the change are kept in
+`backups/traefik-stack7-*/`.
+
 ## Deploying through Portainer
 
 Portainer cannot build images from a path on the host, so images are built
@@ -94,7 +101,8 @@ deploy/portainer-deploy.py --web-image … --relay-image …
 
 ## Removing
 
-Delete the stack `proglinuxinsvg` in Portainer, then
-`docker network disconnect linuxsvg_ingress traefik` and
-`docker network rm linuxsvg_ingress`. Nothing else on the host depends on
+Delete the stack `proglinuxinsvg` in Portainer, remove the two
+`linuxsvg_ingress` lines from Traefik's stack definition (or
+`docker network disconnect linuxsvg_ingress traefik` for a removal without
+restarting Traefik), then `docker network rm linuxsvg_ingress`. Nothing else on the host depends on
 the application.

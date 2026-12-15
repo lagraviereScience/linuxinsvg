@@ -67,3 +67,12 @@ Concise, chronological notes so the work is easy to follow and resume.
 - Infrastructure check: the 87 containers running before deployment are all
   still running, none unhealthy; Traefik was not restarted; stack 7's
   definition is byte-identical to the pre-deployment backup.
+
+## 2026-12-15 — Traefik attachment persisted
+
+- With the owner's approval, `linuxsvg_ingress` was added to Traefik's stack
+  definition (stack 7: external network + service network entry, nothing
+  else) and the stack redeployed through Portainer. Traefik was recreated;
+  sites were unreachable for about 30 s (01:40:30–01:40:59 CET). Afterwards
+  all 40 routed host names answered (200/302/401), the container set was
+  unchanged and nothing was unhealthy.
